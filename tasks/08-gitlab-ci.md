@@ -16,11 +16,12 @@
      только для main
 
 2. Проверьте синтаксис локально (YAML должен парситься):
+
    ```bash
    python3 -c "import yaml; yaml.safe_load(open('.gitlab-ci.yml'))" && echo OK
    ```
 
-3. *(Опционально, если есть аккаунт на gitlab.com)* Создайте пустой проект на
+3. _(Опционально, если есть аккаунт на gitlab.com)_ Создайте пустой проект на
    GitLab, запушьте туда копию репозитория и посмотрите прогон:
    ```bash
    git remote add gitlab https://gitlab.com/<вы>/<проект>.git
@@ -36,18 +37,24 @@
 
 ## Таблица соответствий (для самопроверки)
 
-| Концепция | GitHub Actions | GitLab CI |
-|---|---|---|
-| Шаг верхнего уровня | job | job |
-| Порядок этапов | `needs:` | `stages:` |
-| Исполнитель | `runs-on` | `image` + tags раннера |
-| Условия | `if:` | `rules:` / `only:` |
-| Матрица | `strategy.matrix` | `parallel:matrix` |
-| Артефакты | upload-artifact | `artifacts:` |
-| Ручной шаг | environment + reviewers | `when: manual` |
-| Docker-сборка | build-push-action | `docker:dind` |
+| Концепция           | GitHub Actions          | GitLab CI              |
+| ------------------- | ----------------------- | ---------------------- |
+| Шаг верхнего уровня | job                     | job                    |
+| Порядок этапов      | `needs:`                | `stages:`              |
+| Исполнитель         | `runs-on`               | `image` + tags раннера |
+| Условия             | `if:`                   | `rules:` / `only:`     |
+| Матрица             | `strategy.matrix`       | `parallel:matrix`      |
+| Артефакты           | upload-artifact         | `artifacts:`           |
+| Ручной шаг          | environment + reviewers | `when: manual`         |
+| Docker-сборка       | build-push-action       | `docker:dind`          |
 
 ## Вопросы для самопроверки
 
 1. Что такое docker-in-docker (dind) и зачем он при сборке образов в GitLab?
 2. Как GitLab показывает junit-отчёт в Merge Request? Почему это удобно?
+
+## Ответы
+
+1. Docker-in-Docker (DinD) — запуск docker внутри docker контейнера, позволяет выполнять `docker build` и `docker push` внутри CI/CD job
+
+2. gitlab читает `report.xml` и показывает в Merge Request количество успешных и проваленных тестов, а также детали ошибок — удобно проверять результаты тестирования без просмотра логов пайплайна

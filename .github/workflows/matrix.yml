@@ -1,4 +1,5 @@
 name: Matrix CI
+run-name: ${{ github.actor }} is testing out ${{ github.workflow }}
 
 on: push
 

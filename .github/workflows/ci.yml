@@ -1,5 +1,5 @@
 name: CI
-run-name: ${{ github.actor }} is testing out CI
+run-name: ${{ github.actor }} is testing out ${{ github.workflow }}
 
 on:
   push:

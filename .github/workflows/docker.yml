@@ -1,4 +1,6 @@
 name: docker builder
+run-name: ${{ github.actor }} is testing out ${{ github.workflow }}
+
 on:
   push:
     branches:

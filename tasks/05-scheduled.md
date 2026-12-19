@@ -6,18 +6,20 @@
 ## Шаги
 
 1. Создайте `.github/workflows/scheduled.yml`:
+
    ```yaml
    on:
      schedule:
-       - cron: "0 6 * * *"        # каждый день в 06:00 UTC
+       - cron: '0 6 * * *' # каждый день в 06:00 UTC
      workflow_dispatch:
        inputs:
          suite:
-           description: "Набор тестов"
+           description: 'Набор тестов'
            type: choice
            options: [all, smoke]
            default: all
    ```
+
    - job с двумя шагами тестов:
      - smoke: `pytest app/tests -v -k test_add`,
        условие `if: github.event.inputs.suite == 'smoke'`
@@ -31,6 +33,7 @@
    **Run workflow** → выберите `smoke` → Run workflow.
 
    **Через CLI:**
+
    ```bash
    gh workflow run <имя-вашего-workflow> -f suite=smoke
    gh run list --limit 3
@@ -51,3 +54,11 @@
 1. Расшифруйте `0 6 * * *`. В каком часовом поясе работает cron в Actions?
 2. Какое событие будет в `github.event_name` при ручном запуске? А по cron?
 3. Приведите два реальных сценария для cron-workflow в проекте.
+
+## Ответ
+
+1. 0 6 \* \* \* — каждый день в 06:00 UTC
+2. При ручном запуске — workflow_dispatch, при запуске по cron — schedule
+3. Примеры использования cron-workflow:
+   - ежедневный запуск автоматических тестов
+   - ежедневное резервное копирование базы данных
